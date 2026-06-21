@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zubia Ahsan — AI Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #17171f;
+      --border: #222230;
+      --accent: #7c6af7;
+      --accent2: #a78bfa;
+      --accent-glow: rgba(124, 106, 247, 0.18);
+      --text: #e8e8f0;
+      --muted: #7a7a9a;
+      --tag-bg: #1a1a2e;
+      --tag-border: #2e2e50;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      color: var(--accent2);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.875rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(124,106,247,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { max-width: 800px; position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block; width: 32px; height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title-accent {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 1.5rem 0 2.5rem;
+      max-width: 540px;
+      line-height: 1.7;
+    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 4px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--accent2);
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 6px;
+      font-size: 0.9rem; font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent2); transform: translateY(-1px); }
+
+    /* SECTIONS */
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+    .divider {
+      width: 48px; height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin: 1rem 0 3rem;
+    }
+
+    /* ABOUT */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .stat-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .stat-number {
+      font-size: 2rem; font-weight: 700;
+      color: var(--accent2);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .skill-card h4 {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pill {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--text);
+    }
+
+    /* PROJECTS */
+    #projects { background: var(--surface); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); box-shadow: 0 0 30px var(--accent-glow); }
+    .project-card:hover::before { opacity: 1; }
+    .project-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .project-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .project-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .project-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--accent2);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* EXPERIENCE */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: 2.5rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: -2rem; top: 6px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      transform: translateX(-3.5px);
+    }
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .timeline-item h3 { font-size: 1rem; font-weight: 600; }
+    .timeline-item span { font-size: 0.85rem; color: var(--muted); }
+
+    /* CERTIFICATIONS */
+    #certifications { background: var(--surface); }
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .cert-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: border-color 0.2s;
+    }
+    .cert-card:hover { border-color: var(--accent); }
+    .cert-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .cert-card h4 { font-size: 0.875rem; font-weight: 600; }
+    .cert-card p { font-size: 0.775rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* CONTACT */
+    #contact {
+      text-align: center;
+      padding: 6rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(124,106,247,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #contact h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 1rem; }
+    #contact p { color: var(--muted); max-width: 480px; margin: 0 auto 2.5rem; font-size: 1rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">zubia.ahsan</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">AI Engineer · Generative AI · RAG Systems</div>
+    <h1>
+      Hi, I'm <span class="hero-title-accent">Zubia Ahsan</span>
+    </h1>
+    <p class="hero-sub">
+      BS Artificial Intelligence '26, Dawood University · General Secretary, IEEE Computer Society · Building intelligent systems that actually solve problems.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Python</span>
+      <span class="tag">LLMs</span>
+      <span class="tag">RAG</span>
+      <span class="tag">Generative AI</span>
+      <span class="tag">LangChain</span>
+      <span class="tag">Groq</span>
+      <span class="tag">TensorFlow</span>
+      <span class="tag">Streamlit</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="mailto:zubiaahsan28@gmail.com" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// about me</div>
+  <h2>Who I Am</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm an AI Engineer passionate about building agents and smart systems that solve real-world problems. Currently completing my Bachelor's in Artificial Intelligence (Class of 2026) at Dawood University of Engineering & Technology, Karachi.</p>
+      <p>My focus is on Generative AI, RAG pipelines, and multi-agent architectures. I believe AI should be practical, accessible, and impactful — not just impressive on paper.</p>
+      <p>Beyond technical work, I served as General Secretary of the IEEE Computer Society at Dawood University, leading events, workshops, and community initiatives for fellow students.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-number">3.6</div>
+        <div class="stat-label">CGPA / 4.0 (7th Semester)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4+</div>
+        <div class="stat-label">Internships Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">7+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// skills</div>
+  <h2>Tech Stack</h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h4>Core Domains</h4>
+      <div class="skill-pills">
+        <span class="pill">Generative AI</span>
+        <span class="pill">RAG</span>
+        <span class="pill">Machine Learning</span>
+        <span class="pill">Deep Learning</span>
+        <span class="pill">NLP</span>
+        <span class="pill">Data Science</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Languages & Tools</h4>
+      <div class="skill-pills">
+        <span class="pill">Python</span>
+        <span class="pill">SQL</span>
+        <span class="pill">Power BI</span>
+        <span class="pill">Streamlit</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>AI / ML Libraries</h4>
+      <div class="skill-pills">
+        <span class="pill">LangChain</span>
+        <span class="pill">TensorFlow</span>
+        <span class="pill">Scikit-learn</span>
+        <span class="pill">Pandas</span>
+        <span class="pill">NumPy</span>
+        <span class="pill">FAISS</span>
+        <span class="pill">Hugging Face</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>APIs & Platforms</h4>
+      <div class="skill-pills">
+        <span class="pill">Groq API</span>
+        <span class="pill">LLaMA 3.1</span>
+        <span class="pill">OpenCV</span>
+        <span class="pill">spaCy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// projects</div>
+  <h2>What I've Built</h2>
+  <div class="divider"></div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-number">01 · Featured</div>
+      <h3>AI Health & Fitness Planner</h3>
+      <p>Multi-agent system with 3 specialised AI agents — a dietitian agent, a personal trainer agent, and a Q&A agent — generating fully personalised meal and workout plans.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Streamlit</span>
+        <span class="project-tag">Groq</span>
+        <span class="project-tag">LLaMA 3.1</span>
+        <span class="project-tag">LangChain</span>
+        <span class="project-tag">Multi-Agent</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">02 · Final Year Project</div>
+      <h3>Agent for Automated Data Science</h3>
+      <p>AI agent that automates end-to-end data science workflows using NLP-based interaction — from data cleaning to model selection and evaluation.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">NLP</span>
+        <span class="project-tag">AI Agents</span>
+        <span class="project-tag">AutoML</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">03</div>
+      <h3>AI Interview Preparation Chatbot</h3>
+      <p>RAG-based chatbot using FAISS vector store and LLMs to answer interview questions, conduct mock interviews, and provide personalised feedback.</p>
+      <div class="project-tags">
+        <span class="project-tag">RAG</span>
+        <span class="project-tag">FAISS</span>
+        <span class="project-tag">LLMs</span>
+        <span class="project-tag">Streamlit</span>
+        <span class="project-tag">Python</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">04</div>
+      <h3>Speech Emotion Recognition</h3>
+      <p>ANN model using MFCC features on the TESS dataset achieving 96.67% accuracy in classifying emotional states from speech audio.</p>
+      <div class="project-tags">
+        <span class="project-tag">Deep Learning</span>
+        <span class="project-tag">ANN</span>
+        <span class="project-tag">MFCC</span>
+        <span class="project-tag">TensorFlow</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">05</div>
+      <h3>Fraud Detection System</h3>
+      <p>Imbalanced credit card fraud detection using SMOTE oversampling with Random Forest and Gradient Boosting, achieving strong precision and recall.</p>
+      <div class="project-tags">
+        <span class="project-tag">SMOTE</span>
+        <span class="project-tag">Random Forest</span>
+        <span class="project-tag">Scikit-learn</span>
+        <span class="project-tag">ML</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">06</div>
+      <h3>Text Summarization (NLP)</h3>
+      <p>Implemented both extractive (spaCy) and abstractive (Hugging Face Transformers) summarization, fine-tuned for improved coherence and factual accuracy.</p>
+      <div class="project-tags">
+        <span class="project-tag">NLP</span>
+        <span class="project-tag">spaCy</span>
+        <span class="project-tag">Transformers</span>
+        <span class="project-tag">Hugging Face</span>
+      </div>
+    </div>
+
+    <div class="project-card" style="grid-column: 1 / -1;">
+      <div class="project-number">07 · Featured</div>
+      <h3>AI Research Agent — 7-Agent Report Generator</h3>
+      <p>Ever tried researching something and ended up with 20 tabs open, half-read articles, and no clear answer? This tool fixes that. Type in a topic and get a full, fact-checked report — no extra work from you.</p>
+      <p style="margin-top:0.75rem;">7 specialised AI agents collaborate in a live pipeline you can watch step by step:</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.6rem;margin:1rem 0;">
+        <div style="background:var(--tag-bg);border:1px solid var(--tag-border);border-radius:6px;padding:0.6rem 0.9rem;font-size:0.78rem;">🌐 <strong>Browser</strong> — finds sources online</div>
+        <div style="background:var(--tag-bg);border:1px solid var(--tag-border);border-radius:6px;padding:0.6rem 0.9rem;font-size:0.78rem;">✏️ <strong>Editor</strong> — plans report structure</div>
+        <div style="background:var(--tag-bg);border:1px solid var(--tag-border);border-radius:6px;padding:0.6rem 0.9rem;font-size:0.78rem;">🔬 <strong>Researcher</strong> — writes each section</div>
+        <div style="background:var(--tag-bg);border:1px solid var(--tag-border);border-radius:6px;padding:0.6rem 0.9rem;font-size:0.78rem;">✅ <strong>Fact Checker</strong> — verifies accuracy</div>
+        <div style="background:var(--tag-bg);border:1px solid var(--tag-border);border-radius:6px;padding:0.6rem 0.9rem;font-size:0.78rem;">❓ <strong>FAQ</strong> — generates common questions</div>
+        <div style="background:var(--tag-bg);border:1px solid var(--tag-border);border-radius:6px;padding:0.6rem 0.9rem;font-size:0.78rem;">📝 <strong>Writer</strong> — compiles the full report</div>
+        <div style="background:var(--tag-bg);border:1px solid var(--tag-border);border-radius:6px;padding:0.6rem 0.9rem;font-size:0.78rem;">📤 <strong>Publisher</strong> — saves & delivers it</div>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">LangGraph</span>
+        <span class="project-tag">OpenAI</span>
+        <span class="project-tag">Supabase</span>
+        <span class="project-tag">React</span>
+        <span class="project-tag">Multi-Agent</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">// experience</div>
+  <h2>Where I've Worked</h2>
+  <div class="divider"></div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">Jun 2025 – Aug 2025</div>
+      <h3>AI Engineer Intern</h3>
+      <span>CSR Forum</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Jun 2025 – Aug 2025</div>
+      <h3>AI Intern</h3>
+      <span>Arch Technologies</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Jul 2025 – Aug 2025</div>
+      <h3>AI Intern</h3>
+      <span>Dawood University RTP / In-house Program</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Mar 2025 – Apr 2025</div>
+      <h3>Data Science Intern</h3>
+      <span>Developers Hub Corporation</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Nov 2024 – Dec 2024</div>
+      <h3>Python Development Intern</h3>
+      <span>CognoRise InfoTech</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2022 – Present</div>
+      <h3>General Secretary (Ex)</h3>
+      <span>IEEE Computer Society · Dawood University</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">// certifications</div>
+  <h2>Credentials</h2>
+  <div class="divider"></div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <h4>Machine Learning Specialization</h4>
+        <p>Stanford Online · Coursera</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <h4>Google AI Essentials</h4>
+        <p>Google · Coursera</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📊</div>
+      <div>
+        <h4>Google Data Analytics</h4>
+        <p>Google · Coursera</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">✈️</div>
+      <div>
+        <h4>Data Science Simulation</h4>
+        <p>British Airways · Forage</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🌐</div>
+      <div>
+        <h4>Build a Full Website</h4>
+        <p>WordPress · Coursera</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// contact</div>
+  <h2>Let's Work Together</h2>
+  <p>Open to full-time AI Engineer roles in Generative AI, RAG, Machine Learning, or Data Science.</p>
+  <div class="contact-links">
+    <a href="mailto:zubiaahsan28@gmail.com" class="btn btn-primary">✉ zubiaahsan28@gmail.com</a>
+    <a href="https://www.linkedin.com/in/zubia-ahsan-b66b5a207/" target="_blank" class="btn btn-outline">LinkedIn</a>
+    <a href="https://github.com/Zubiacodes?tab=repositories" target="_blank" class="btn btn-outline">GitHub</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Zubia Ahsan</span>
+  <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--accent)">AI Engineer · Karachi, Pakistan</span>
+</footer>
+
+</body>
+</html>
